@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stickman Hook HTML5 — Play Full 30-Level Rust WebAssembly Game</title>
+    <meta
+      name="description"
+      content="Play full 30-level Stickman Hook compiled directly from Rust to WebAssembly. 3 themed worlds, 10 unlockable skins, speed rings, moving hooks, spring bumpers, and MIT open-source code."
+    />
+    <link rel="canonical" href="https://stickman-html5.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="theme-color" content="#0F172A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Stickman Hook HTML5 — Full 30-Level Rust + WebAssembly Game" />
+    <meta
+      property="og:description"
+      content="Swing across 30 full courses in 3 worlds compiled from Rust to WebAssembly. Unlock 10 skins, earn 90 stars, zero iframes, zero ads."
+    />
+    <meta property="og:url" content="https://stickman-html5.github.io/" />
+    <meta property="og:image" content="https://stickman-html5.github.io/og-card.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Stickman Hook HTML5 — Full Rust/WASM Arcade Game" />
+    <meta
+      name="twitter:description"
+      content="30-level Rust + WebAssembly grappling-hook game with 3 themed worlds, 10 unlockable skins, speed rings, and Relaxed Pace mode."
+    />
+    <meta name="twitter:image" content="https://stickman-html5.github.io/og-card.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "VideoGame",
+            "name": "Stickman Hook HTML5",
+            "url": "https://stickman-html5.github.io/",
+            "genre": ["Arcade", "Physics Platformer"],
+            "playMode": "SinglePlayer",
+            "gamePlatform": "Web Browser (Rust + WebAssembly + HTML5 Canvas)",
+            "applicationCategory": "Game",
+            "operatingSystem": "Windows, macOS, Linux, iOS, Android",
+            "isAccessibleForFree": true,
+            "description": "Full 30-level open-source Rust + WebAssembly grappling-hook game across 3 worlds (Sky City, Neon Factory, Sunset Canyon) with 10 unlockable skins, moving hooks, spring bumpers, speed boost rings, and 3-star ratings."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "stickman-html5",
+            "codeRepository": "https://github.com/stickman-html5/stickman-html5.github.io",
+            "programmingLanguage": ["Rust", "WebAssembly", "JavaScript"],
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do you play Stickman Hook HTML5?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Hold Spacebar, Up Arrow, Left Mouse Button, or the touch swing bar to grapple the nearest forward anchor ring. Release on the 45-degree upswing to flip through golden speed rings and bounce off trampolines."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you unlock all 10 character skins and 3 worlds?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every 3 levels you clear automatically unlocks a new character skin in the Skins Wardrobe, and all 30 levels across Sky City, Neon Factory, and Sunset Canyon can be launched anytime from the 30-Level World Map."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is the Rust game source code?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All 30 levels, radial pendulum constraints, speed rings, bumpers, and particle pools live in rust/src/*.rs inside our MIT GitHub repository and compile directly to stickman_engine.wasm."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="arcade-topbar">
+      <div class="container topbar-row">
+        <div class="brand-block">
+          <span class="pill-tag">RUST + WASM · 30 LEVELS</span>
+          <h1>Stickman Hook HTML5</h1>
+        </div>
+        <div class="hud-pills">
+          <div><span>World / Level</span><strong id="hud-level" class="mono">W1 · 1 / 30</strong></div>
+          <div><span>Stars</span><strong id="hud-stars" class="mono">★ 0 / 90</strong></div>
+          <div><span>Flips</span><strong id="hud-flips" class="mono">0</strong></div>
+          <div><span>Time</span><strong id="hud-time" class="mono">0.00 s</strong></div>
+          <a
+            class="src-link"
+            href="https://github.com/stickman-html5/stickman-html5.github.io/tree/main/rust/src"
+            target="_blank"
+            rel="noopener"
+          >
+            Rust Source ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="arcade-cabinet" id="arcade-cabinet" aria-label="Full playable Rust WebAssembly Stickman Hook">
+        <div class="cabinet-bar">
+          <div class="cabinet-left">
+            <strong id="level-title">World 1 · Level 1 — Sky City</strong>
+            <span id="level-best-pill" class="mono muted-light">Best: —</span>
+          </div>
+          <div class="cabinet-actions">
+            <button id="open-levels-btn" type="button" class="cab-btn">Levels (30)</button>
+            <button id="open-skins-btn" type="button" class="cab-btn">Skins (<span id="skin-count">1</span>/10)</button>
+            <button id="theater-btn" type="button" class="cab-btn">Theater</button>
+            <button id="fullscreen-btn" type="button" class="cab-btn">Fullscreen</button>
+            <button id="mute-btn" type="button" class="cab-btn">Sound: ON</button>
+            <button id="pause-btn" type="button" class="cab-btn">Pause (P)</button>
+            <button id="restart-btn" type="button" class="cab-btn primary">Restart (R)</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="game-canvas" width="960" height="540"></canvas>
+
+          <!-- Interactive Start / Title Overlay -->
+          <div id="title-overlay" class="game-overlay" role="dialog" aria-label="Start Stickman Hook">
+            <span class="overlay-badge" id="title-world-badge">WORLD 1 · SKY CITY</span>
+            <h2 id="title-heading">Stickman Hook — Level 1</h2>
+            <p id="title-sub">Hold Space, Click, or Tap to latch onto rings. Release at 45° for 360° flips &amp; golden speed rings.</p>
+            <div class="overlay-btns">
+              <button id="start-play-btn" type="button" class="hero-play-btn">▶ PLAY LEVEL 1</button>
+              <button id="title-levels-btn" type="button" class="cab-btn lg">Select Level (30)</button>
+              <button id="title-skins-btn" type="button" class="cab-btn lg">Skins</button>
+            </div>
+          </div>
+
+          <!-- 30-Level World Map Overlay -->
+          <div id="levels-overlay" class="game-overlay modal-scroll hidden" role="dialog" aria-label="30-Level World Map">
+            <div class="modal-head">
+              <h2>30-Level World Map</h2>
+              <button id="close-levels-btn" type="button" class="cab-btn">Close ✕</button>
+            </div>
+            <div id="world-map-grid" class="world-map-grid"></div>
+          </div>
+
+          <!-- 10-Skin Wardrobe Overlay -->
+          <div id="skins-overlay" class="game-overlay modal-scroll hidden" role="dialog" aria-label="10 Unlockable Skins">
+            <div class="modal-head">
+              <h2>Character Skins Wardrobe (<span id="skins-cleared-info">0</span> Levels Cleared)</h2>
+              <button id="close-skins-btn" type="button" class="cab-btn">Close ✕</button>
+            </div>
+            <div id="skins-grid" class="skins-grid"></div>
+          </div>
+
+          <!-- Victory / Fall Result Overlay -->
+          <div id="result-overlay" class="game-overlay hidden" role="status">
+            <div id="result-stars" class="result-stars">★★★</div>
+            <h2 id="overlay-title">Course Clear!</h2>
+            <p id="overlay-desc"></p>
+            <p id="unlock-note" class="unlock-note hidden"></p>
+            <div class="overlay-btns">
+              <button id="overlay-retry" type="button" class="cab-btn lg">Retry (R)</button>
+              <button id="overlay-next" type="button" class="hero-play-btn">Next Level →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cabinet-foot">
+          <button id="swing-btn" type="button" class="swing-btn">
+            HOLD SPACE / CLICK / TOUCH TO SWING
+          </button>
+          <div class="assist-chips">
+            <label class="assist-chip">
+              <input id="relaxed-toggle" type="checkbox" />
+              <span>Relaxed Pace (75%)</span>
+            </label>
+            <label class="assist-chip">
+              <input id="contrast-toggle" type="checkbox" />
+              <span>High Contrast</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="disclosure-strip" aria-label="Affiliate disclosure">
+        <strong>Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases.
+        Recommended ergonomic desktop gaming gear below links directly to Amazon with no price scraping.
+      </section>
+
+      <div class="content-grid">
+        <article class="prose-card">
+          <h2>Full 30-Level Guide &amp; Rust Physics Engine</h2>
+          <figure class="guide-figure">
+            <img
+              src="./images/stickman-swing-guide.png"
+              alt="Diagram showing stickman releasing a grapple swing at a 45-degree upward arc toward a green bounce pad"
+              loading="lazy"
+              width="800"
+              height="450"
+            />
+            <figcaption>
+              Release near 45° on the front upswing to spin through golden speed rings and bounce into the next arc.
+            </figcaption>
+          </figure>
+          <ul>
+            <li><strong>World 1 — Sky City (Levels 1–10):</strong> Learn 45° upward releases, wide trampoline pads, and your first oscillating gold hooks.</li>
+            <li><strong>World 2 — Neon Factory (Levels 11–20):</strong> Navigate orange circular spring bumpers, moving vertical/horizontal rings, and tight combo runs.</li>
+            <li><strong>World 3 — Sunset Canyon (Levels 21–30):</strong> Master multi-axis orbiting anchors, high-speed golden boost rings, and long canyon vaults.</li>
+            <li><strong>3-Star Rating &amp; 10 Skins:</strong> Beat Par Time with 2+ flips for 3 Stars; every 3 levels cleared unlocks a new character skin automatically.</li>
+          </ul>
+
+          <h3>Pure Rust → WebAssembly Source</h3>
+          <p>
+            Zero iframes and zero external crates: all 30 courses (<code>rust/src/levels.rs</code>), pendulum solver &amp; speed rings (<code>rust/src/physics.rs</code>), and particle emitter (<code>rust/src/particles.rs</code>) compile to <code>stickman_engine.wasm</code>.
+          </p>
+
+          <h3>Frequently Asked Questions</h3>
+          <dl class="faq-list">
+            <dt>Can I play Stickman Hook HTML5 with one hand?</dt>
+            <dd>Yes — every course uses one hold-and-release action (Spacebar, mouse button, trackball, or screen tap).</dd>
+            <dt>Is my 30-level progress saved?</dt>
+            <dd>Best times, earned stars across all 30 levels, and unlocked skins are saved locally in <code>localStorage</code>.</dd>
+          </dl>
+        </article>
+
+        <aside class="gear-card" aria-labelledby="gear-heading">
+          <h2 id="gear-heading">Comfortable Browser Play Gear</h2>
+          <p class="muted small">
+            Ergonomic trackballs, large-print high-contrast keyboards, and lightweight wireless gear suited for relaxed, strain-free desktop play.
+          </p>
+          <div id="gear-list" class="gear-list"></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <span>stickman-html5 · MIT Open Source · Pure Rust + WebAssembly</span>
+        <span>As an Amazon Associate I earn from qualifying purchases.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="./game.mjs"></script>
+  </body>
+</html>

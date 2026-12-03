@@ -1,0 +1,15 @@
+{
+  "name": "stickman-html5",
+  "version": "1.0.0",
+  "description": "Open-source Rust + WebAssembly HTML5 Canvas 2D pendulum rope-swing physics game with 12 courses, acrobatics, and ergonomic gaming gear.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build:wasm": "cargo build --target wasm32-unknown-unknown --release",
+    "build": "npm run build:wasm && node scripts/build.mjs",
+    "test": "cargo test && npm run build:wasm && node --test tests/*.test.mjs",
+    "dev": "npm run build && node scripts/dev.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

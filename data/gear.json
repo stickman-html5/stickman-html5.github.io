@@ -1,0 +1,37 @@
+[
+  {
+    "id": "ergo-m575",
+    "name": "Logitech ERGO M575 Wireless Trackball Mouse",
+    "benefit": "Thumb-controlled trackball requires zero wrist sweeping — comfortable for arthritis & long browser play.",
+    "spec": "2.4GHz USB + Bluetooth · 24-mo battery",
+    "asin": "B07W4DHQJ9"
+  },
+  {
+    "id": "logitech-k120",
+    "name": "Logitech K120 High-Contrast Wired Keyboard",
+    "benefit": "Bold white legends on matte dark keys with crisp, easy-to-press Spacebar for one-button swinging.",
+    "spec": "Full-size USB · Spill-resistant",
+    "asin": "B003ELVLKU"
+  },
+  {
+    "id": "large-print-kb",
+    "name": "Large-Print High-Contrast Backlit Keyboard",
+    "benefit": "Oversized 4× letter keys make Space, R, and arrow controls effortless to read in dim rooms.",
+    "spec": "Oversized Legends · Wired/Wireless",
+    "searchQuery": "Large Print Backlit Keyboard Seniors"
+  },
+  {
+    "id": "8bitdo-ultimate-2c",
+    "name": "8BitDo Ultimate 2C Wireless Controller",
+    "benefit": "Lightweight contoured grip with responsive face buttons for relaxed couch or desktop play.",
+    "spec": "Hall-effect sticks · USB-C / 2.4G",
+    "asin": "B0D72TNXSC"
+  },
+  {
+    "id": "logitech-g305",
+    "name": "Logitech G305 Lightweight Wireless Mouse",
+    "benefit": "Lag-free 1ms click response for crisp grapple-hook release timing on desktop browsers.",
+    "spec": "HERO Sensor · 99g · Wireless",
+    "asin": "B07CMS5Q6P"
+  }
+]

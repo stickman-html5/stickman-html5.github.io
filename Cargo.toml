@@ -1,0 +1,18 @@
+[package]
+name = "stickman_engine"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Pure Rust WebAssembly pendulum grappling-hook and acrobatics physics engine"
+
+[lib]
+path = "rust/src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,6 @@
+dist/
+target/
+*.wasm
+.env
+.DS_Store
+node_modules/
